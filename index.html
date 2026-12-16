@@ -2323,11 +2323,20 @@
           generationConfig: { temperature: 0.15 }
         };
         if (expectJson) body.generationConfig.responseMimeType = 'application/json';
-        const res = await fetch(url, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(body)
-        });
+        let res;
+        try {
+          res = await fetch(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(body),
+            signal: AbortSignal.timeout(30000)
+          });
+        } catch (e) {
+          if (e && (e.name === 'TimeoutError' || e.name === 'AbortError')) {
+            throw new Error('Gemini không phản hồi sau 30 giây. Kiểm tra mạng rồi thử lại.');
+          }
+          throw new Error('Không gọi được Gemini (lỗi mạng). Kiểm tra kết nối rồi thử lại.');
+        }
         const data = await res.json();
         if (!res.ok) throw new Error(data?.error?.message || `Lỗi API (${res.status})`);
         const resParts = data?.candidates?.[0]?.content?.parts || [];
