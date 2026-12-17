@@ -10,6 +10,7 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <link rel="manifest" href="manifest.json" />
   <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" href="icons/apple-touch-icon.png" />
   <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
   <title>Sổ Thu Chi AI — Quản lý Tài chính Thông minh</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
@@ -646,7 +647,7 @@
       </div>
     </section>
 
-    <!-- ==================== VIEW: FIXED COSTS, BUDGETS & CUSTOM CATEGORIES ==================== -->
+    <!-- ==================== VIEW: FIXED COSTS & BUDGETS ==================== -->
     <section id="view-fixed" class="tab-view hidden space-y-5">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
         <!-- Fixed Recurring Items (Expense & Income) -->
@@ -1033,15 +1034,15 @@
 
           <div class="space-y-3">
             <div>
-              <label for="apiKeyInput" class="block text-xs font-semibold text-slate-700 mb-1">Google Gemini API Key</label>
+              <label for="apiKeyInput" class="block text-xs font-semibold text-slate-700 mb-1">Google Gemini / Vertex AI API Key</label>
               <div class="relative flex items-center gap-2">
-                <input id="apiKeyInput" type="password" autocomplete="off" placeholder="AIzaSy..." class="flex-1 px-3.5 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl font-mono" />
+                <input id="apiKeyInput" type="password" autocomplete="off" placeholder="AQ... hoặc AIzaSy..." class="flex-1 px-3.5 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl font-mono" />
                 <button id="btnToggleApiKey" type="button" title="Hiện / Ẩn key" class="px-3 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 transition cursor-pointer">
                   <i data-lucide="eye" class="w-4 h-4"></i>
                 </button>
               </div>
               <p class="text-[11px] text-slate-400 mt-1.5">
-                Lấy miễn phí tại <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener noreferrer" class="text-teal-600 font-medium underline">Google AI Studio</a>. Khi chưa điền key, app vẫn chạy đầy đủ ở chế độ Demo cục bộ.
+                Hỗ trợ tự động cả key <strong>Google AI Studio</strong> (<code class="font-mono">AQ...</code> / <code class="font-mono">AIza...</code>) và <strong>Vertex AI Express Mode</strong> (<code class="font-mono">AQ...</code>). Lấy miễn phí tại <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener noreferrer" class="text-teal-600 font-medium underline">Google AI Studio</a>.
               </p>
             </div>
 
@@ -1049,9 +1050,10 @@
               <div>
                 <label for="apiModelSelect" class="block text-xs font-semibold text-slate-700 mb-1">Model Gemini</label>
                 <select id="apiModelSelect" class="w-full px-3 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl">
-                  <option value="gemini-4-hydrogen">gemini-4-hydrogen (Mới nhất - Mặc định, Free Tier)</option>
-                  <option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite (Siêu nhanh, tiết kiệm)</option>
+                  <option value="gemini-4-hydrogen">gemini-4-hydrogen (Mới nhất - Mặc định)</option>
                   <option value="gemini-3.8-flash">gemini-3.8-flash (Ổn định đa năng)</option>
+                  <option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite (Siêu nhanh, tiết kiệm)</option>
+                  <option value="gemini-2.5-flash">gemini-2.5-flash (Tương thích rộng Vertex AI &amp; AI Studio)</option>
                 </select>
               </div>
               <div>
@@ -1110,7 +1112,7 @@
   </main>
 
   <!-- FLOATING BOTTOM ACTION DOCK (Mobile 1-hand quick access) -->
-  <div class="sm:hidden fixed bottom-3 left-1/2 -translate-x-1/2 z-30 w-[calc(100%-24px)] max-w-md no-print">
+  <div class="sm:hidden fixed bottom-3 left-1/2 -translate-x-1/2 z-30 w-[calc(100%-24px)] max-w-md">
     <div class="bg-slate-900/95 backdrop-blur-md text-white rounded-2xl px-3 py-2 shadow-xl border border-slate-700/80 flex items-center justify-around gap-2">
       <button id="dockBtnReceipt" type="button" class="flex-1 flex items-center justify-center gap-2 py-2 px-3 rounded-xl bg-teal-500 hover:bg-teal-400 text-slate-950 font-bold text-xs transition cursor-pointer">
         <i data-lucide="camera" class="w-4 h-4"></i>
@@ -1156,7 +1158,7 @@
               <span>Chưa có Gemini API Key (cần key để đọc ảnh hóa đơn thật)</span>
             </p>
             <div class="flex items-center gap-1.5">
-              <input id="receiptQuickApiKey" type="password" autocomplete="off" placeholder="Dán nhanh Gemini API Key (AIzaSy...)..." class="flex-1 min-w-0 px-2.5 py-1.5 text-xs bg-white border border-amber-200 rounded-lg font-mono" />
+              <input id="receiptQuickApiKey" type="password" autocomplete="off" placeholder="Dán nhanh API Key (AQ... hoặc AIza...)..." class="flex-1 min-w-0 px-2.5 py-1.5 text-xs bg-white border border-amber-200 rounded-lg font-mono" />
               <button id="btnSaveQuickKey" type="button" class="px-3 py-1.5 rounded-lg bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold cursor-pointer shrink-0">Lưu Key</button>
             </div>
           </div>
@@ -1546,7 +1548,7 @@
   </div>
 
   <!-- FLOATING AI CHAT BUBBLE + POPUP OVERLAY -->
-  <div id="floatingAiWrapper" class="fixed bottom-20 sm:bottom-5 right-4 sm:right-5 z-40 flex flex-col items-end no-print">
+  <div id="floatingAiWrapper" class="fixed bottom-20 sm:bottom-5 right-4 sm:right-5 z-40 flex flex-col items-end">
     <div id="floatingAiChatWindow" class="hidden mb-3 w-[calc(100vw-32px)] sm:w-96 h-[470px] max-h-[72vh] bg-white rounded-3xl shadow-2xl border border-slate-200/90 overflow-hidden flex flex-col animate-slide-up">
       <div class="px-4 py-3.5 bg-gradient-to-r from-indigo-600 to-teal-600 text-white flex items-center justify-between">
         <div class="flex items-center gap-2.5 min-w-0">
@@ -1592,7 +1594,7 @@
   </div>
 
   <!-- TOAST NOTIFICATION CONTAINER -->
-  <div id="toastContainer" class="fixed top-4 right-4 z-50 space-y-2 pointer-events-none max-w-sm w-full no-print"></div>
+  <div id="toastContainer" class="fixed top-4 right-4 z-50 space-y-2 pointer-events-none max-w-sm w-full"></div>
 
   <script>
     (function () {
@@ -1792,6 +1794,8 @@
       let appConfig = safeGetStorage(CONFIG_KEY, {
         apiKey: '',
         model: 'gemini-4-hydrogen',
+        detectedEndpoint: '',
+        detectedKeyTag: '',
         currency: 'JPY',
         theme: 'light',
         hideAmounts: false
@@ -1799,7 +1803,9 @@
       if (!appConfig.theme) appConfig.theme = 'light';
       if (typeof appConfig.hideAmounts !== 'boolean') appConfig.hideAmounts = false;
       if (!appConfig.currency) appConfig.currency = 'JPY';
-      if (!appConfig.model || /^(gemini-(1\.5|2\.0|2\.5)-|deepseek)/i.test(appConfig.model)) {
+      if (typeof appConfig.detectedEndpoint !== 'string') appConfig.detectedEndpoint = '';
+      if (typeof appConfig.detectedKeyTag !== 'string') appConfig.detectedKeyTag = '';
+      if (!appConfig.model || /^(gemini-(1\.5|2\.0)-|deepseek)/i.test(appConfig.model)) {
         appConfig.model = 'gemini-4-hydrogen';
       }
       delete appConfig.provider;
@@ -1881,6 +1887,11 @@
         return (appData.wallets || []).find(w => w.id === id) || appData.wallets[0] || DEFAULT_WALLETS[0];
       }
 
+      function parseLocalISO(iso) {
+        const [y, m, d] = String(iso || '').split('-').map(Number);
+        return (y && m && d) ? new Date(y, m - 1, d) : null;
+      }
+
       function formatDateVN(isoDate) {
         if (!isoDate || !/^\d{4}-\d{2}-\d{2}$/.test(isoDate)) return isoDate || '';
         const [y, m, d] = isoDate.split('-');
@@ -1899,6 +1910,7 @@
       function formatCompactMoney(amount) {
         if (appConfig.hideAmounts) return '•••';
         const num = Math.abs(Math.round(Number(amount) || 0));
+        if (num >= 1000000000) return `${(num / 1000000000).toFixed(1).replace(/\.0$/, '')}B`;
         if (num >= 1000000) return `${(num / 1000000).toFixed(1).replace(/\.0$/, '')}M`;
         if (num >= 10000) return `${(num / 1000).toFixed(1).replace(/\.0$/, '')}k`;
         return num.toLocaleString('ja-JP');
@@ -2080,15 +2092,28 @@
       }
 
       // ============================================================
-      // 5. GEMINI API INTEGRATION
+      // 5. GEMINI / VERTEX AI EXPRESS INTEGRATION
       // ============================================================
-      const GEMINI_FALLBACK_MODELS = ['gemini-4-hydrogen', 'gemini-3.5-flash-lite', 'gemini-3.8-flash'];
+      const GEMINI_FALLBACK_MODELS = ['gemini-4-hydrogen', 'gemini-3.8-flash', 'gemini-3.5-flash-lite', 'gemini-2.5-flash'];
+      const GEMINI_ENDPOINTS = {
+        vertex: {
+          id: 'vertex',
+          label: 'Vertex AI Express',
+          buildUrl: (modelId) => `https://aiplatform.googleapis.com/v1beta1/publishers/google/models/${encodeURIComponent(modelId)}:generateContent`
+        },
+        aistudio: {
+          id: 'aistudio',
+          label: 'Google AI Studio',
+          buildUrl: (modelId) => `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(modelId)}:generateContent`
+        }
+      };
 
       function cleanGeminiKey(raw) {
         return String(raw || '')
-          .replace(/^GEMINI_API_KEY\s*=\s*/i, '')
+          .replace(/^(?:GEMINI_API_KEY|GOOGLE_API_KEY|API_KEY)\s*=\s*/i, '')
           .replace(/^Bearer\s+/i, '')
-          .replace(/[\u200B-\u200D\uFEFF"'`\s]/g, '')
+          .replace(/[\u200B-\u200D\uFEFF"'`]/g, '')
+          .replace(/\s+/g, '')
           .trim();
       }
 
@@ -2096,12 +2121,37 @@
         const key = cleanGeminiKey(rawKey);
         if (!key) throw new Error('NO_API_KEY');
         if (/^sk-/i.test(key)) {
-          throw new Error('Đây là key dạng sk- (OpenAI/DeepSeek), không phải Google Gemini API Key (bắt đầu bằng AIza...).');
+          throw new Error('Đây là key dạng sk- (OpenAI/DeepSeek), không phải Google Gemini / Vertex API Key (bắt đầu bằng AQ... hoặc AIza...).');
         }
-        if (!/^AIza[0-9A-Za-z_-]{20,}$/.test(key)) {
-          throw new Error('Định dạng Gemini API Key chưa đúng (Key chuẩn Google AI Studio bắt đầu bằng "AIza..."). Hãy copy lại key.');
+        if (key.length < 16 || !/^[A-Za-z0-9._+\/=-]+$/.test(key)) {
+          throw new Error('Định dạng API Key chưa hợp lệ (Key chuẩn của Google bắt đầu bằng "AQ..." hoặc "AIza..."). Hãy kiểm tra và copy lại key.');
         }
         return key;
+      }
+
+      function getKeyTag(key) {
+        return key ? `${key.slice(0, 4)}:${key.length}:${key.slice(-4)}` : '';
+      }
+
+      function getActiveProviderLabel() {
+        const ep = GEMINI_ENDPOINTS[appConfig.detectedEndpoint];
+        if (ep) return ep.label;
+        const cleaned = cleanGeminiKey(appConfig.apiKey);
+        return /^AQ/i.test(cleaned) ? 'Gemini / Vertex AI' : 'Gemini AI';
+      }
+
+      function normalizeGeminiParts(parts) {
+        return (Array.isArray(parts) ? parts : []).map(p => {
+          if (p && p.inline_data && !p.inlineData) {
+            return {
+              inlineData: {
+                mimeType: p.inline_data.mime_type || p.inline_data.mimeType || 'application/octet-stream',
+                data: p.inline_data.data
+              }
+            };
+          }
+          return p;
+        });
       }
 
       async function fetchWithTimeout(url, options = {}, ms = 35000) {
@@ -2114,123 +2164,131 @@
         }
       }
 
-      function formatGeminiErrorMessage(status, rawMsg, data) {
+      function formatGeminiErrorMessage(status, rawMsg, data, endpointLabel = 'Gemini') {
         const msg = String(rawMsg || '').trim();
-        const detailsJson = JSON.stringify(data || {});
-        if (/API_KEY_INVALID|API key not valid/i.test(msg + detailsJson)) {
-          return 'API Key không hợp lệ hoặc đã bị thu hồi trên Google AI Studio. Hãy tạo lại Key mới.';
+        const combined = msg + ' ' + JSON.stringify(data || {});
+        if (/API_KEY_INVALID|API key not valid|ACCESS_TOKEN_TYPE_UNSUPPORTED|API keys are not supported/i.test(combined)) {
+          return `API Key không hợp lệ với ${endpointLabel} hoặc đã hết hạn / bị thu hồi. Hãy tạo lại Key mới trên Google AI Studio hoặc Vertex AI Studio.`;
         }
-        if (/API_KEY_HTTP_REFERRER_BLOCKED|referer/i.test(msg + detailsJson)) {
+        if (/API_KEY_HTTP_REFERRER_BLOCKED|referer/i.test(combined)) {
           return `API Key đang bị giới hạn tên miền (HTTP Referrer). Hãy vào Google Cloud Console -> Credentials -> mở quyền cho "${location.origin}" hoặc đặt Application restrictions = None.`;
         }
-        if (status === 403 || /PERMISSION_DENIED/i.test(msg + detailsJson)) {
-          return `API Key không có quyền truy cập (${msg || '403 Forbidden'}). Kiểm tra Generative Language API đã bật chưa.`;
+        if (/SERVICE_DISABLED|has not been used in project|BILLING_DISABLED/i.test(combined)) {
+          return `Dự án Google Cloud của Key này chưa bật API hoặc chưa gắn Billing (${msg}).`;
         }
-        if (status === 429 || /RESOURCE_EXHAUSTED|quota/i.test(msg + detailsJson)) {
-          return `Hết hạn mức miễn phí tạm thời (429 Quota): ${msg}`;
+        if (status === 403 || /PERMISSION_DENIED/i.test(combined)) {
+          return `API Key không có quyền truy cập model này trên ${endpointLabel} (${msg || '403 Forbidden'}).`;
         }
-        return msg || `Lỗi Gemini API (${status})`;
-      }
-
-      async function discoverGeminiModels(apiKey) {
-        const key = validateGeminiKeyFormat(apiKey);
-        let res;
-        try {
-          res = await fetchWithTimeout('https://generativelanguage.googleapis.com/v1beta/models?pageSize=100', {
-            method: 'GET',
-            headers: { 'x-goog-api-key': key }
-          }, 15000);
-        } catch (e) {
-          if (e && e.name === 'AbortError') {
-            throw new Error('Gemini không phản hồi sau 15 giây (Timeout). Kiểm tra mạng rồi thử lại.');
-          }
-          throw new Error(`Không kết nối được tới generativelanguage.googleapis.com (${e?.message || 'Lỗi mạng/VPN/AdBlock'}).`);
+        if (status === 429 || /RESOURCE_EXHAUSTED|quota/i.test(combined)) {
+          return `Hết hạn mức tạm thời trên ${endpointLabel} (429 Quota): ${msg}`;
         }
-        const data = await res.json().catch(() => ({}));
-        if (!res.ok) {
-          const msg = data?.error?.message || `HTTP ${res.status}`;
-          throw new Error(formatGeminiErrorMessage(res.status, msg, data));
-        }
-        const rawModels = Array.isArray(data?.models) ? data.models : [];
-        return rawModels
-          .filter(m => Array.isArray(m.supportedGenerationMethods) && m.supportedGenerationMethods.includes('generateContent'))
-          .map(m => String(m.name || '').replace(/^models\//, ''))
-          .filter(Boolean);
+        return `[${endpointLabel}] ${msg || `Lỗi API (${status})`}`;
       }
 
       async function callGeminiWithMeta(parts, expectJson = true, opts = {}) {
         const key = validateGeminiKeyFormat(opts.apiKey !== undefined ? opts.apiKey : appConfig.apiKey);
-        const initialModel = String(opts.model || appConfig.model || 'gemini-4-hydrogen').replace(/^models\//, '');
+        const keyTag = getKeyTag(key);
+        const initialModel = String(opts.model || appConfig.model || 'gemini-4-hydrogen').replace(/^(?:models\/|publishers\/google\/models\/)/, '');
         const candidates = [...new Set([initialModel, ...GEMINI_FALLBACK_MODELS])];
 
+        let endpointOrder;
+        if (!opts.forceRediscover && appConfig.detectedEndpoint && appConfig.detectedKeyTag === keyTag && GEMINI_ENDPOINTS[appConfig.detectedEndpoint]) {
+          const other = appConfig.detectedEndpoint === 'vertex' ? 'aistudio' : 'vertex';
+          endpointOrder = [appConfig.detectedEndpoint, other];
+        } else {
+          endpointOrder = /^AQ/i.test(key) ? ['vertex', 'aistudio'] : ['aistudio', 'vertex'];
+        }
+
         const body = {
-          contents: [{ role: 'user', parts }]
+          contents: [{ role: 'user', parts: normalizeGeminiParts(parts) }]
         };
         if (expectJson) {
           body.generationConfig = { responseMimeType: 'application/json' };
         }
 
-        let lastError = null;
-        for (const modelId of candidates) {
-          const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(modelId)}:generateContent`;
-          let res;
-          try {
-            res = await fetchWithTimeout(url, {
-              method: 'POST',
-              headers: {
-                'Content-Type': 'application/json',
-                'x-goog-api-key': key
-              },
-              body: JSON.stringify(body)
-            }, 35000);
-          } catch (e) {
-            if (e && e.name === 'AbortError') {
-              throw new Error('Gemini không phản hồi sau 35 giây (Timeout). Kiểm tra mạng rồi thử lại.');
-            }
-            throw new Error(`Không kết nối được tới generativelanguage.googleapis.com (${e?.message || 'Lỗi mạng/VPN/AdBlock'}).`);
-          }
+        const endpointErrors = [];
+        for (const epId of endpointOrder) {
+          const ep = GEMINI_ENDPOINTS[epId];
+          let epLastErr = '';
 
-          const data = await res.json().catch(() => ({}));
-          if (!res.ok) {
-            const rawMsg = data?.error?.message || `Lỗi API (${res.status})`;
-            const friendly = formatGeminiErrorMessage(res.status, rawMsg, data);
-            const isKeyOrAuthProblem = /API_KEY_INVALID|API key not valid|API_KEY_HTTP_REFERRER_BLOCKED|PERMISSION_DENIED/i.test(rawMsg + JSON.stringify(data || {}));
-            if (isKeyOrAuthProblem) {
-              throw new Error(friendly);
+          for (const modelId of candidates) {
+            const url = ep.buildUrl(modelId);
+            let res;
+            try {
+              res = await fetchWithTimeout(url, {
+                method: 'POST',
+                headers: {
+                  'Content-Type': 'application/json',
+                  'x-goog-api-key': key
+                },
+                body: JSON.stringify(body)
+              }, 35000);
+            } catch (e) {
+              if (e && e.name === 'AbortError') {
+                throw new Error(`${ep.label} không phản hồi sau 35 giây (Timeout). Kiểm tra mạng rồi thử lại.`);
+              }
+              epLastErr = `Không kết nối được tới ${ep.label} (${e?.message || 'Lỗi mạng/VPN/AdBlock'}).`;
+              break;
             }
-            lastError = new Error(`[${modelId}] ${friendly}`);
-            if (res.status === 404 || res.status === 429 || res.status === 503 || res.status === 400) {
+
+            const data = await res.json().catch(() => ({}));
+            if (!res.ok) {
+              const rawMsg = data?.error?.message || `Lỗi API (${res.status})`;
+              const combined = rawMsg + ' ' + JSON.stringify(data || {});
+              const friendly = formatGeminiErrorMessage(res.status, rawMsg, data, ep.label);
+              epLastErr = friendly;
+              const isKeyOrEndpointFail = res.status === 401 || /API_KEY_INVALID|API key not valid|ACCESS_TOKEN_TYPE_UNSUPPORTED|API keys are not supported|API_KEY_HTTP_REFERRER_BLOCKED|SERVICE_DISABLED|has not been used in project|BILLING_DISABLED/i.test(combined);
+              if (isKeyOrEndpointFail) {
+                break;
+              }
+              if (res.status === 404 || res.status === 429 || res.status === 503 || res.status === 400 || res.status === 403) {
+                continue;
+              }
+              break;
+            }
+
+            const resParts = data?.candidates?.[0]?.content?.parts || [];
+            const text = resParts
+              .filter(p => p && !p.thought && typeof p.text === 'string')
+              .map(p => p.text)
+              .join('\n')
+              .trim();
+            if (!text) {
+              const blockReason = data?.promptFeedback?.blockReason || data?.candidates?.[0]?.finishReason || '';
+              epLastErr = `[${ep.label}/${modelId}] Không có nội dung phản hồi${blockReason ? ` (${blockReason})` : ''}.`;
               continue;
             }
-            throw lastError;
-          }
 
-          const resParts = data?.candidates?.[0]?.content?.parts || [];
-          const text = resParts
-            .filter(p => p && !p.thought && typeof p.text === 'string')
-            .map(p => p.text)
-            .join('\n')
-            .trim();
-          if (!text) {
-            lastError = new Error(`[${modelId}] Gemini không trả về nội dung.`);
-            continue;
-          }
+            let parsedResult = text;
+            if (expectJson) {
+              const clean = text.replace(/```json\s*/gi, '').replace(/```/g, '').trim();
+              const fb = clean.indexOf('{');
+              const lb = clean.lastIndexOf('}');
+              const fArr = clean.indexOf('[');
+              const lArr = clean.lastIndexOf(']');
+              let jsonSlice = clean;
+              if (fb !== -1 && lb > fb) jsonSlice = clean.slice(fb, lb + 1);
+              else if (fArr !== -1 && lArr > fArr) jsonSlice = clean.slice(fArr, lArr + 1);
+              try {
+                parsedResult = JSON.parse(jsonSlice);
+              } catch (parseErr) {
+                epLastErr = `[${ep.label}/${modelId}] Phản hồi JSON không hợp lệ.`;
+                continue;
+              }
+            }
 
-          if (modelId !== appConfig.model && opts.autoUpdateModel !== false) {
-            appConfig.model = modelId;
+            appConfig.detectedEndpoint = ep.id;
+            appConfig.detectedKeyTag = keyTag;
+            if (modelId !== appConfig.model && opts.autoUpdateModel !== false) {
+              appConfig.model = modelId;
+            }
             persistConfig();
+            return { result: parsedResult, model: modelId, endpoint: ep.id, endpointLabel: ep.label };
           }
 
-          if (expectJson) {
-            const clean = text.replace(/```json\s*/gi, '').replace(/```/g, '').trim();
-            const firstBrace = clean.indexOf('{');
-            const lastBrace = clean.lastIndexOf('}');
-            const jsonSlice = (firstBrace !== -1 && lastBrace > firstBrace) ? clean.slice(firstBrace, lastBrace + 1) : clean;
-            return { result: JSON.parse(jsonSlice), model: modelId };
-          }
-          return { result: text, model: modelId };
+          if (epLastErr) endpointErrors.push(epLastErr);
         }
-        throw lastError || new Error('Không có model Gemini khả dụng với API Key này.');
+        throw new Error(endpointErrors[0] || 'Không thể kết nối tới Gemini / Vertex AI với API Key này.');
       }
 
       async function callGeminiAPI(parts, expectJson = true) {
@@ -2440,10 +2498,11 @@ Quy tắc bắt buộc:
         const chatSub = document.getElementById('chatModeSubtitle');
 
         if (hasKey) {
+          const epLabel = getActiveProviderLabel();
           btn.className = 'flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full text-xs font-semibold border border-emerald-200 bg-emerald-50 text-emerald-700 hover:bg-emerald-100 transition cursor-pointer';
           dot.className = 'w-2 h-2 rounded-full bg-emerald-500';
-          txt.textContent = 'Gemini AI';
-          chatSub.textContent = `Đang kết nối ${appConfig.model}`;
+          txt.textContent = appConfig.detectedEndpoint === 'vertex' ? 'Vertex AI' : 'Gemini AI';
+          chatSub.textContent = `Đang kết nối ${epLabel} (${appConfig.model})`;
         } else {
           btn.className = 'flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full text-xs font-semibold border border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100 transition cursor-pointer';
           dot.className = 'w-2 h-2 rounded-full bg-amber-400';
@@ -2462,7 +2521,7 @@ Quy tắc bắt buộc:
         readyEl.classList.toggle('hidden', !hasKey);
         missingEl.classList.toggle('hidden', hasKey);
         if (hasKey && readyTxt) {
-          readyTxt.textContent = `Đã kết nối Gemini Vision (${appConfig.model || 'gemini-4-hydrogen'}) — Sẵn sàng đọc hóa đơn thật`;
+          readyTxt.textContent = `Đã kết nối ${getActiveProviderLabel()} (${appConfig.model || 'gemini-4-hydrogen'}) — Sẵn sàng đọc hóa đơn`;
         }
       }
 
@@ -2556,7 +2615,7 @@ Quy tắc bắt buộc:
                   </div>
                 </div>
                 <div class="flex items-center gap-2 shrink-0">
-                  <p class="text-sm font-extrabold tabular-nums text-slate-900">-${formatMoney(tx.amount)}</p>
+                  <p class="text-sm font-extrabold tabular-nums ${isInc ? 'text-emerald-600' : 'text-slate-900'}">${isInc ? '+' : '-'}${formatMoney(tx.amount)}</p>
                   <button data-open-bill-modal="${escapeHtml(tx.id)}" type="button" title="Sửa nhanh Bill" class="p-1.5 rounded-lg text-slate-400 hover:text-teal-700 hover:bg-slate-100 cursor-pointer">
                     <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
                   </button>
@@ -2931,20 +2990,7 @@ Quy tắc bắt buộc:
         const budgetBase = totalBudget > 0 ? totalBudget : totalIncome;
         const safeDaily = budgetBase > 0 ? Math.max(0, Math.round((budgetBase - totalExpense) / remainingDays)) : 0;
 
-        // Financial Health Score (0-100)
-        let score = 50;
-        if (totalIncome > 0) {
-          score += Math.min(30, Math.max(-25, Math.round(saveRate * 0.9)));
-        }
-        if (totalBudget > 0) {
-          const budRatio = totalExpense / totalBudget;
-          if (budRatio <= 0.85) score += 20;
-          else if (budRatio <= 1) score += 10;
-          else score -= 15;
-        }
-        score = Math.max(0, Math.min(100, score));
-
-        return { txs, totalIncome, totalExpense, totalBudget, saveRate, prevYM, prevExp, momDiff, momPct, forecast, safeDaily, score, daysInMonth };
+        return { txs, totalIncome, totalExpense, totalBudget, saveRate, prevYM, prevExp, momDiff, momPct, forecast, safeDaily, daysInMonth };
       }
 
       function renderAnalyticsTab() {
@@ -3290,8 +3336,8 @@ Quy tắc bắt buộc:
           const remaining = Math.max(0, Number(g.target || 0) - Number(g.saved || 0));
           let deadlineHint = '';
           if (g.deadline && remaining > 0) {
-            const dl = new Date(g.deadline);
-            const monthsLeft = Math.max(1, (dl.getFullYear() - today.getFullYear()) * 12 + (dl.getMonth() - today.getMonth()));
+            const dl = parseLocalISO(g.deadline);
+            const monthsLeft = dl ? Math.max(1, (dl.getFullYear() - today.getFullYear()) * 12 + (dl.getMonth() - today.getMonth())) : 1;
             deadlineHint = `Hạn ${formatDateVN(g.deadline)} • Cần ~${formatMoney(Math.ceil(remaining / monthsLeft))}/tháng`;
           } else if (remaining === 0 && g.target > 0) {
             deadlineHint = 'Đã hoàn thành mục tiêu! 🎉';
@@ -3369,7 +3415,9 @@ Quy tắc bắt buộc:
             if (d.dueDate < todayISO) {
               dueBadge = `<span class="px-2 py-0.5 rounded-full bg-rose-100 text-rose-700 text-[10px] font-bold">Quá hạn (${formatDateVN(d.dueDate)})</span>`;
             } else {
-              const diffDays = Math.ceil((new Date(d.dueDate) - new Date(todayISO)) / 86400000);
+              const dueDt = parseLocalISO(d.dueDate);
+              const todayDt = parseLocalISO(todayISO);
+              const diffDays = (dueDt && todayDt) ? Math.ceil((dueDt - todayDt) / 86400000) : 0;
               if (diffDays <= 3) {
                 dueBadge = `<span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[10px] font-bold">Còn ${diffDays} ngày (${formatDateVN(d.dueDate)})</span>`;
               } else {
@@ -3431,57 +3479,42 @@ Quy tắc bắt buộc:
         if (srcLabel) srcLabel.textContent = 'Đang lấy giá trực tiếp...';
 
         try {
-          const res = await fetch('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin&vs_currencies=jpy,usd,vnd&include_24hr_change=true');
-          if (!res.ok) throw new Error(`HTTP ${res.status}`);
-          const data = await res.json();
-          const btc = data?.bitcoin;
-          if (!btc || !btc.jpy) throw new Error('Invalid price data');
+          const res = await fetchWithTimeout('https://api.coinbase.com/v2/exchange-rates?currency=BTC', {}, 10000);
+          if (!res.ok) throw new Error(`CB ${res.status}`);
+          const payload = await res.json();
+          const rates = payload?.data?.rates;
+          const jpy = Number(rates?.JPY);
+          const usd = Number(rates?.USD);
+          const vnd = Number(rates?.VND);
+          if (!jpy || !usd) throw new Error('Invalid Coinbase rates');
 
           uiState.btcPrices = {
-            JPY: Number(btc.jpy),
-            USD: Number(btc.usd || btc.jpy / 155),
-            VND: Number(btc.vnd || btc.usd * 25400)
-          };
-          uiState.btc24hChange = {
-            JPY: typeof btc.jpy_24h_change === 'number' ? btc.jpy_24h_change : null,
-            USD: typeof btc.usd_24h_change === 'number' ? btc.usd_24h_change : null,
-            VND: typeof btc.vnd_24h_change === 'number' ? btc.vnd_24h_change : null
+            JPY: Math.round(jpy),
+            USD: Math.round(usd),
+            VND: Math.round(vnd || usd * 25400)
           };
           uiState.btcPriceLive = true;
           uiState.btcManualOverride = false;
           const now = new Date();
           uiState.btcLastUpdatedStr = `Cập nhật ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}:${String(now.getSeconds()).padStart(2, '0')}`;
           if (dot) dot.className = 'w-2 h-2 rounded-full bg-emerald-400 animate-pulse';
+
+          try {
+            const bRes = await fetchWithTimeout('https://api.binance.com/api/v3/ticker/24hr?symbol=BTCUSDT', {}, 6000);
+            if (bRes.ok) {
+              const bData = await bRes.json();
+              const pct = Number(bData?.priceChangePercent);
+              if (Number.isFinite(pct)) {
+                uiState.btc24hChange = { JPY: pct, USD: pct, VND: pct };
+              }
+            }
+          } catch (_) {}
+
           if (forceNotify) showToast('Đã cập nhật giá Bitcoin trực tiếp!');
         } catch (err) {
-          try {
-            const cur = appConfig.currency || 'JPY';
-            const cbCur = cur === 'VND' ? 'USD' : cur;
-            const res2 = await fetch(`https://api.coinbase.com/v2/prices/BTC-${cbCur}/spot`);
-            if (!res2.ok) throw new Error(`CB ${res2.status}`);
-            const d2 = await res2.json();
-            const spot = Number(d2?.data?.amount);
-            if (!spot) throw new Error('No spot');
-            if (cbCur === 'JPY') {
-              uiState.btcPrices.JPY = spot;
-              uiState.btcPrices.USD = Math.round(spot / 155);
-              uiState.btcPrices.VND = Math.round(uiState.btcPrices.USD * 25400);
-            } else {
-              uiState.btcPrices.USD = spot;
-              uiState.btcPrices.JPY = Math.round(spot * 155);
-              uiState.btcPrices.VND = Math.round(spot * 25400);
-            }
-            uiState.btcPriceLive = true;
-            uiState.btcManualOverride = false;
-            const now = new Date();
-            uiState.btcLastUpdatedStr = `Cập nhật ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}:${String(now.getSeconds()).padStart(2, '0')}`;
-            if (dot) dot.className = 'w-2 h-2 rounded-full bg-emerald-400 animate-pulse';
-            if (forceNotify) showToast('Đã cập nhật giá Bitcoin từ Coinbase!');
-          } catch (err2) {
-            uiState.btcPriceLive = false;
-            if (dot) dot.className = 'w-2 h-2 rounded-full bg-amber-400';
-            if (forceNotify) showToast('Không thể kết nối sàn lúc này — đang dùng giá tham chiếu.', 'info');
-          }
+          uiState.btcPriceLive = false;
+          if (dot) dot.className = 'w-2 h-2 rounded-full bg-amber-400';
+          if (forceNotify) showToast('Không thể kết nối sàn lúc này — đang dùng giá tham chiếu.', 'info');
         }
 
         const priceInp = document.getElementById('btcPriceAtTradeInput');
@@ -3790,7 +3823,7 @@ Quy tắc bắt buộc:
                   <option value="income" ${item.type === 'income' ? 'selected' : ''}>Thu nhập</option>
                 </select>
                 <select data-rev-idx="${idx}" data-rev-field="category" class="px-2 py-1.5 text-xs bg-slate-50 border border-slate-200 rounded-lg">
-                  ${allCats.map(c => `<option value="${escapeHtml(c.id)}" ${c.id === item.category ? 'selected' : ''}>${escapeHtml(c.name)}</option>`).join('')}
+                  ${allCats.filter(c => c.type === item.type).map(c => `<option value="${escapeHtml(c.id)}" ${c.id === item.category ? 'selected' : ''}>${escapeHtml(c.name)}</option>`).join('')}
                 </select>
                 <input data-rev-idx="${idx}" data-rev-field="date" type="date" value="${escapeHtml(item.date)}" class="col-span-2 sm:col-span-1 px-2 py-1.5 text-xs bg-slate-50 border border-slate-200 rounded-lg" />
               </div>
@@ -3881,7 +3914,7 @@ Quy tắc bắt buộc:
 
           const parsed = await callGeminiAPI([
             { text: buildReceiptVisionPrompt(isMerge) },
-            { inline_data: { mime_type: 'image/jpeg', data: base64Data } }
+            { inlineData: { mimeType: 'image/jpeg', data: base64Data } }
           ], true);
 
           const rawItems = Array.isArray(parsed?.items) ? parsed.items : [];
@@ -3932,14 +3965,16 @@ Quy tắc bắt buộc:
       async function startGeminiAudioRecording() {
         try {
           const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-          const mimeType = MediaRecorder.isTypeSupported('audio/webm') ? 'audio/webm' : 'audio/mp4';
-          const recorder = new MediaRecorder(stream);
+          const supportedMime = ['audio/webm', 'audio/mp4', 'audio/ogg']
+            .find(t => window.MediaRecorder && MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(t)) || '';
+          const recorder = supportedMime ? new MediaRecorder(stream, { mimeType: supportedMime }) : new MediaRecorder(stream);
+          const cleanMime = (recorder.mimeType || supportedMime || 'audio/webm').split(';')[0].trim();
           uiState.audioChunks = [];
           recorder.ondataavailable = (ev) => { if (ev.data.size > 0) uiState.audioChunks.push(ev.data); };
           recorder.onstop = async () => {
             stream.getTracks().forEach(t => t.stop());
             if (!uiState.audioChunks.length) return;
-            const blob = new Blob(uiState.audioChunks, { type: mimeType });
+            const blob = new Blob(uiState.audioChunks, { type: cleanMime });
             const reader = new FileReader();
             reader.onloadend = async () => {
               const base64Audio = String(reader.result).split(',')[1];
@@ -3948,7 +3983,7 @@ Quy tắc bắt buộc:
               try {
                 const parsed = await callGeminiAPI([
                   { text: `${buildExtractionPrompt()}\nNghe đoạn ghi âm tiếng Việt / tiếng Nhật và trích xuất toàn bộ khoản thu chi.` },
-                  { inline_data: { mime_type: mimeType, data: base64Audio } }
+                  { inlineData: { mimeType: cleanMime, data: base64Audio } }
                 ], true);
                 const items = Array.isArray(parsed?.items) ? parsed.items : [];
                 if (!items.length) throw new Error('Không nghe rõ khoản tiền nào trong đoạn ghi âm.');
@@ -4208,6 +4243,8 @@ Quy tắc bắt buộc:
         uiState.activeBillId = tx.id;
         uiState.activeBillDraftItems = (tx.items || []).map(it => ({
           title: it.title || '',
+          rawName: it.rawName || '',
+          qty: Math.max(1, Math.round(Number(it.qty) || 1)),
           amount: Math.round(Number(it.amount) || 0),
           category: it.category || tx.category || 'food'
         }));
@@ -4562,15 +4599,18 @@ Quy tắc bắt buộc:
           try {
             cleanKey = validateGeminiKeyFormat(document.getElementById('receiptQuickApiKey').value);
           } catch (err) {
-            showToast(err.message === 'NO_API_KEY' ? 'Hãy dán Gemini API Key trước.' : err.message, 'error');
+            showToast(err.message === 'NO_API_KEY' ? 'Hãy dán API Key (AQ... hoặc AIza...) trước.' : err.message, 'error');
             return;
           }
           appConfig.apiKey = cleanKey;
+          appConfig.detectedEndpoint = '';
+          appConfig.detectedKeyTag = '';
           persistConfig();
+          document.getElementById('receiptQuickApiKey').value = '';
           renderSettingsTab();
           updateHeaderUI();
           refreshIcons();
-          showToast('Đã lưu Gemini API Key! Bây giờ bạn có thể quét hóa đơn.');
+          showToast('Đã lưu API Key! Bây giờ bạn có thể quét hóa đơn.');
         });
         document.getElementById('modeReceiptSplit').addEventListener('click', () => {
           uiState.receiptMode = 'split';
@@ -4680,17 +4720,33 @@ Quy tắc bắt buộc:
           showToast('Đã cân bằng khớp tổng số tiền trên hóa đơn!');
         });
 
-        document.getElementById('reviewItemsContainer').addEventListener('input', (e) => {
+        function handleReviewItemFieldChange(e) {
           const idx = e.target.dataset.revIdx;
           const field = e.target.dataset.revField;
           if (idx === undefined || !field) return;
           const item = uiState.reviewItems[Number(idx)];
           if (!item) return;
-          if (field === 'amount') item.amount = Math.max(0, Number(e.target.value) || 0);
-          else if (field === 'qty') item.qty = Math.max(1, Number(e.target.value) || 1);
-          else item[field] = e.target.value;
+          if (field === 'amount') {
+            item.amount = Math.max(0, Number(e.target.value) || 0);
+            updateReviewTotalAndReconcile();
+            return;
+          }
+          if (field === 'qty') {
+            item.qty = Math.max(1, Number(e.target.value) || 1);
+            return;
+          }
+          if (field === 'type') {
+            item.type = e.target.value === 'income' ? 'income' : 'expense';
+            const validCat = getAllCategories().some(c => c.id === item.category && c.type === item.type);
+            if (!validCat) item.category = item.type === 'income' ? 'salary' : 'food';
+            renderReviewItems();
+            return;
+          }
+          item[field] = e.target.value;
           updateReviewTotalAndReconcile();
-        });
+        }
+        document.getElementById('reviewItemsContainer').addEventListener('input', handleReviewItemFieldChange);
+        document.getElementById('reviewItemsContainer').addEventListener('change', handleReviewItemFieldChange);
         document.getElementById('reviewItemsContainer').addEventListener('click', (e) => {
           const btn = e.target.closest('[data-rev-remove]');
           if (!btn) return;
@@ -4713,12 +4769,17 @@ Quy tắc bắt buộc:
           renderReviewItems();
         });
         document.getElementById('btnConfirmSaveReview').addEventListener('click', () => {
-          const valid = uiState.reviewItems.filter(it => it.title.trim() && Number(it.amount) > 0);
-          if (!valid.length) { showToast('Cần ít nhất 1 mục có tên và số tiền lớn hơn 0.', 'error'); return; }
+          const valid = uiState.reviewItems
+            .filter(it => Number(it.amount) > 0)
+            .map(it => ({
+              ...it,
+              title: (it.title || '').trim() || (it.type === 'income' ? 'Khoản thu' : 'Món mua lẻ')
+            }));
+          if (!valid.length) { showToast('Cần ít nhất 1 mục có số tiền lớn hơn 0.', 'error'); return; }
           const chosenWallet = document.getElementById('reviewWalletSelect').value || appData.wallets[0]?.id || 'wallet_cash';
           const headerStore = (document.getElementById('reviewStoreInput').value || '').trim();
           const headerDate = document.getElementById('reviewDateInput').value || valid[0].date || getTodayISO();
-          const saveAsBill = document.getElementById('chkSaveAsBill').checked && valid.length > 1 && valid.every(v => v.type === valid[0].type);
+          const saveAsBill = document.getElementById('chkSaveAsBill').checked && valid.length > 1 && valid.every(v => v.type === 'expense');
           if (saveAsBill) {
             const totalAmt = valid.reduce((s, it) => s + Math.round(Number(it.amount)), 0);
             const storeName = headerStore || (valid.find(v => v.store && v.store.trim())?.store || '').trim();
@@ -4977,6 +5038,7 @@ Quy tắc bắt buộc:
             date: tx.date || getTodayISO(),
             dueDate,
             walletId: tx.walletId || 'wallet_cash',
+            syncWallet: true,
             history: []
           });
           const splitNote = `Chung với ${person} (+${formatMoney(amt, { forceShow: true })})`;
@@ -5040,7 +5102,7 @@ Quy tắc bắt buộc:
         });
 
         // Bill Detail Modal Controls
-        document.getElementById('billSubItemsList').addEventListener('input', (e) => {
+        function handleBillSubFieldChange(e) {
           const idx = e.target.dataset.bsubIdx;
           const field = e.target.dataset.bsubField;
           if (idx === undefined || !field) return;
@@ -5049,7 +5111,9 @@ Quy tắc bắt buộc:
           sub[field] = field === 'amount' ? Math.max(0, Number(e.target.value) || 0) : e.target.value;
           const total = uiState.activeBillDraftItems.reduce((s, it) => s + Number(it.amount || 0), 0);
           document.getElementById('billDetailTotal').textContent = formatMoney(total, { forceShow: true });
-        });
+        }
+        document.getElementById('billSubItemsList').addEventListener('input', handleBillSubFieldChange);
+        document.getElementById('billSubItemsList').addEventListener('change', handleBillSubFieldChange);
         document.getElementById('billSubItemsList').addEventListener('click', (e) => {
           const btn = e.target.closest('[data-bsub-del]');
           if (!btn) return;
@@ -5057,21 +5121,30 @@ Quy tắc bắt buộc:
           renderBillSubItems();
         });
         document.getElementById('btnBillAddSub').addEventListener('click', () => {
-          uiState.activeBillDraftItems.push({ title: '', amount: 0, category: 'food' });
+          uiState.activeBillDraftItems.push({ title: '', rawName: '', qty: 1, amount: 0, category: 'food' });
           renderBillSubItems();
         });
         document.getElementById('btnBillSaveChanges').addEventListener('click', () => {
           const tx = appData.transactions.find(t => t.id === uiState.activeBillId);
           if (!tx) return;
-          const clean = uiState.activeBillDraftItems.filter(it => it.title.trim() && Number(it.amount) > 0);
-          if (!clean.length) { showToast('Bill cần ít nhất 1 món hợp lệ.', 'error'); return; }
+          const clean = uiState.activeBillDraftItems
+            .filter(it => Number(it.amount) > 0)
+            .map(it => ({ ...it, title: (it.title || '').trim() || 'Món mua lẻ' }));
+          if (!clean.length) { showToast('Bill cần ít nhất 1 món có số tiền lớn hơn 0.', 'error'); return; }
           tx.title = document.getElementById('billEditTitle').value.trim() || tx.title;
           tx.date = document.getElementById('billEditDate').value || tx.date;
           tx.store = document.getElementById('billEditStore').value.trim();
           tx.note = document.getElementById('billEditNote').value.trim();
           tx.walletId = document.getElementById('billEditWallet').value || tx.walletId;
-          tx.items = clean.map(it => ({ title: it.title.trim(), amount: Math.round(Number(it.amount)), category: it.category }));
+          tx.items = clean.map(it => ({
+            title: it.title,
+            rawName: it.rawName || '',
+            qty: Math.max(1, Math.round(Number(it.qty) || 1)),
+            amount: Math.round(Number(it.amount)),
+            category: it.category
+          }));
           tx.amount = tx.items.reduce((s, it) => s + it.amount, 0);
+          uiState.currentMonth = tx.date.slice(0, 7);
           persistData();
           document.getElementById('modalBillDetail').classList.add('hidden');
           renderAll();
@@ -5081,7 +5154,9 @@ Quy tắc bắt buộc:
           const idx = appData.transactions.findIndex(t => t.id === uiState.activeBillId);
           if (idx === -1) return;
           const tx = appData.transactions[idx];
-          const clean = uiState.activeBillDraftItems.filter(it => it.title.trim() && Number(it.amount) > 0);
+          const clean = uiState.activeBillDraftItems
+            .filter(it => Number(it.amount) > 0)
+            .map(it => ({ ...it, title: (it.title || '').trim() || 'Món mua lẻ' }));
           if (!clean.length) return;
           const dateVal = document.getElementById('billEditDate').value || tx.date;
           const storeVal = document.getElementById('billEditStore').value.trim();
@@ -5332,6 +5407,22 @@ Quy tắc bắt buộc:
         });
 
         // Debts & Loans
+        function recordDebtRepaymentTx(debt, amount) {
+          if (!debt || !debt.syncWallet || amount <= 0) return;
+          appData.transactions.unshift({
+            id: `tx_dbt_pay_${Date.now()}`,
+            title: `${debt.type === 'lend' ? 'Thu nợ' : 'Trả nợ'}: ${debt.person}`,
+            amount: Math.round(amount),
+            type: debt.type === 'lend' ? 'income' : 'expense',
+            category: debt.type === 'lend' ? 'other_income' : 'entertainment',
+            date: getTodayISO(),
+            store: debt.person,
+            note: debt.note || 'Tất toán công nợ',
+            walletId: debt.walletId || appData.wallets[0]?.id || 'wallet_cash',
+            source: 'manual'
+          });
+        }
+
         document.getElementById('formAddDebt').addEventListener('submit', (e) => {
           e.preventDefault();
           const type = document.getElementById('debtTypeInput').value;
@@ -5343,7 +5434,7 @@ Quy tắc bắt buộc:
           const syncWallet = document.getElementById('debtSyncWalletChk').checked;
           if (!person || amount <= 0) return;
           const today = getTodayISO();
-          appData.debts.unshift({ id: `dbt_${Date.now()}`, type, person, amount, paid: 0, note, date: today, dueDate, walletId, history: [] });
+          appData.debts.unshift({ id: `dbt_${Date.now()}`, type, person, amount, paid: 0, note, date: today, dueDate, walletId, syncWallet: Boolean(syncWallet), history: [] });
           if (syncWallet) {
             appData.transactions.unshift({
               id: `tx_dbt_${Date.now()}`,
@@ -5401,6 +5492,7 @@ Quy tắc bắt buộc:
             const rem = Math.max(0, Number(d.amount) - Number(d.paid || 0));
             const applied = Math.min(rem, amt);
             d.paid = Number(d.paid || 0) + applied;
+            recordDebtRepaymentTx(d, applied);
             persistData();
             renderAll();
             showToast(`Đã cập nhật ${d.type === 'lend' ? 'thu hồi' : 'trả'} ${formatMoney(applied, { forceShow: true })}!`);
@@ -5410,6 +5502,8 @@ Quy tắc bắt buộc:
           if (settleBtn) {
             const d = appData.debts.find(x => x.id === settleBtn.dataset.debtSettle);
             if (!d) return;
+            const rem = Math.max(0, Number(d.amount || 0) - Number(d.paid || 0));
+            recordDebtRepaymentTx(d, rem);
             d.paid = Number(d.amount || 0);
             persistData();
             renderAll();
@@ -5512,7 +5606,9 @@ Quy tắc bắt buộc:
 
         fetchLiveBtcPrice(false);
         if (uiState.btcPollTimer) clearInterval(uiState.btcPollTimer);
-        uiState.btcPollTimer = setInterval(() => { if (!uiState.btcManualOverride) fetchLiveBtcPrice(false); }, 30000);
+        uiState.btcPollTimer = setInterval(() => {
+          if (!uiState.btcManualOverride && !document.hidden) fetchLiveBtcPrice(false);
+        }, 60000);
 
         // Chat
         document.getElementById('formChat').addEventListener('submit', (e) => {
@@ -5551,14 +5647,18 @@ Quy tắc bắt buộc:
             }
           }
           appConfig.apiKey = cleaned;
+          appConfig.detectedEndpoint = '';
+          appConfig.detectedKeyTag = '';
           appConfig.model = document.getElementById('apiModelSelect').value || 'gemini-4-hydrogen';
           appConfig.currency = document.getElementById('currencySelect').value || 'JPY';
           persistConfig();
           renderAll();
-          showToast(cleaned ? 'Đã lưu cấu hình Gemini AI & Tiền tệ!' : 'Đã lưu Tiền tệ (chưa nhập API Key).');
+          showToast(cleaned ? 'Đã lưu cấu hình AI Key & Tiền tệ!' : 'Đã lưu Tiền tệ (chưa nhập API Key).');
         });
         document.getElementById('btnRemoveApiKey').addEventListener('click', () => {
           appConfig.apiKey = '';
+          appConfig.detectedEndpoint = '';
+          appConfig.detectedKeyTag = '';
           persistConfig();
           document.getElementById('apiTestResult').classList.add('hidden');
           renderAll();
@@ -5574,32 +5674,28 @@ Quy tắc bắt buộc:
             cleanKey = validateGeminiKeyFormat(document.getElementById('apiKeyInput').value);
           } catch (err) {
             resBox.className = 'rounded-xl p-3 text-xs font-medium bg-amber-50 text-amber-800 border border-amber-200 leading-relaxed';
-            resBox.textContent = err.message === 'NO_API_KEY' ? 'Vui lòng dán Gemini API Key trước.' : err.message;
+            resBox.textContent = err.message === 'NO_API_KEY' ? 'Vui lòng dán API Key (AQ... hoặc AIza...) trước.' : err.message;
             return;
           }
 
           document.getElementById('apiKeyInput').value = cleanKey;
           appConfig.apiKey = cleanKey;
+          appConfig.detectedEndpoint = '';
+          appConfig.detectedKeyTag = '';
           appConfig.model = model;
           persistConfig();
 
           resBox.className = 'rounded-xl p-3 text-xs font-medium bg-indigo-50 text-indigo-700 border border-indigo-200 leading-relaxed';
-          resBox.textContent = `Đang kiểm tra danh sách model & kết nối tới Gemini (${model})...`;
+          resBox.textContent = `Đang thử kết nối (${/^AQ/i.test(cleanKey) ? 'Vertex AI Express & Google AI Studio' : 'Google AI Studio & Vertex AI'}) với model ${model}...`;
 
           try {
-            const available = await discoverGeminiModels(cleanKey);
-            let testModel = model;
-            if (available.length && !available.includes(testModel)) {
-              const preferred = GEMINI_FALLBACK_MODELS.find(m => available.includes(m)) || available[0];
-              if (preferred) testModel = preferred;
-            }
-            const { result: reply, model: usedModel } = await callGeminiWithMeta(
-              [{ text: 'Trả lời ngắn gọn: OK' }],
+            const { result: reply, model: usedModel, endpointLabel } = await callGeminiWithMeta(
+              [{ text: 'Trả lời ngắn gọn đúng 1 từ: OK' }],
               false,
-              { apiKey: cleanKey, model: testModel }
+              { apiKey: cleanKey, model, forceRediscover: true }
             );
             resBox.className = 'rounded-xl p-3 text-xs font-medium bg-emerald-50 text-emerald-800 border border-emerald-200 leading-relaxed';
-            resBox.textContent = `Kết nối thành công! Model hoạt động: ${usedModel} (${available.length} model khả dụng). Phản hồi: "${reply.trim()}"`;
+            resBox.textContent = `Kết nối thành công! Hệ thống: ${endpointLabel} • Model: ${usedModel} • Phản hồi: "${reply.trim()}"`;
             renderAll();
           } catch (err) {
             resBox.className = 'rounded-xl p-3 text-xs font-medium bg-rose-50 text-rose-700 border border-rose-200 leading-relaxed';
